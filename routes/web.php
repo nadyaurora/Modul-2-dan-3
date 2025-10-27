@@ -2,6 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DataController;
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\WargaController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -29,3 +33,14 @@ Route::get('/home', function (){
 
 Route::get('/form', [DataController::class, 'form']);
 Route::POST('/proses', [DataController::class, 'proses']);
+
+Route::get('/students', [StudentController::class, 'index'])->name('students.index');
+
+Route::get('/formm', [MahasiswaController::class, 'form']);
+Route::post('/simpan',[MahasiswaController::class, 'simpan']);
+Route::get('/daftar-mahasiswa',[MahasiswaController::class, 'daftar']);
+
+Route::get('/formwarga', [WargaController::class, 'form']);
+Route::post('/simpan',[WargaController::class, 'simpan']);
+Route::get('/daftar-warga',[WargaController::class, 'daftar']);
+
